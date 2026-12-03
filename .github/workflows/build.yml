@@ -28,13 +28,11 @@ jobs:
         with:
           gradle-version: '8.1.1'
 
-      -  - name: Extract source ZIP
-       run: |
-         mkdir -p project
-         find . -maxdepth 1 -name "*.zip" -exec unzip -oq {} -d project \;
-        
-  
-
+      - name: Extract source ZIP
+        run: |
+          mkdir -p project
+          # 直接解压你最新的 0.6.1 压缩包，避免多个 zip 包导致的报错
+          unzip -oq FullTimeMage-BoCity-v0.6.1.zip -d project
 
       - name: Find Gradle project
         id: project
@@ -53,6 +51,6 @@ jobs:
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
-          name: FullTimeMage-Forge-1.20.1
+          name: FullTimeMage-Forge-1.20.1-Compiled
           path: ${{ steps.project.outputs.dir }}/build/libs/*.jar
           if-no-files-found: error

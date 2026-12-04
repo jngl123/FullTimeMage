@@ -31,8 +31,14 @@ jobs:
       - name: Extract source ZIP
         run: |
           mkdir -p project
-          # 这里已经改为了 0.6.2 的压缩包名称
-          unzip -oq FullTimeMage-BoCity-v0.6.2.zip -d project
+          # 自动寻找根目录下的第一个 .zip 文件，无视文件名
+          ZIP_FILE=$(find . -maxdepth 1 -name "*.zip" | head -n 1)
+          if [ -z "$ZIP_FILE" ]; then
+            echo "❌ 错误：仓库根目录下没有找到任何 .zip 文件！"
+            exit 1
+          fi
+          echo "✅ 找到压缩包: $ZIP_FILE，开始解压..."
+          unzip -oq "$ZIP_FILE" -d project
 
       - name: Find Gradle project
         id: project

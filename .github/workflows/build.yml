@@ -31,8 +31,8 @@ jobs:
       - name: Extract source ZIP
         run: |
           mkdir -p project
-          # 直接解压你最新的 0.6.1 压缩包，避免多个 zip 包导致的报错
-          unzip -oq FullTimeMage-BoCity-v0.6.1.zip -d project
+          # 这里已经改为了 0.6.2 的压缩包名称
+          unzip -oq FullTimeMage-BoCity-v0.6.2.zip -d project
 
       - name: Find Gradle project
         id: project
